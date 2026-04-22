@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6-11</title>
+</head>
+<body>
+    <script>
+        // invetory file (que6)
+let product1 = {
+    name: "Indomie",
+    category: "Food",
+    price: 500,
+    quantity: 8,
+    minStockLevel: 10,
+    discountRate: 0.15
+};
+
+console.log(product1.name);
+console.log(product1.price);
+
+
+// calculations (que7)
+let total1 = product1.price * product1.quantity;
+let discount1 = product1.price * product1.discountRate;
+let newPrice1 = product1.price - discount1;
+
+console.log(total1);
+console.log(discount1);
+console.log(newPrice1);
+
+
+// stock status (que8)
+if (product1.quantity === 0) {
+    console.log("Out of stock");
+} else if (product1.quantity < product1.minStockLevel) {
+    console.log("Low stock");
+} else {
+    console.log("OK");
+}
+
+
+// second product object (que9)
+let product2 = {
+    name: "Juice",
+    category: "Drink",
+    price: 1400,
+    quantity: 12,
+    minStockLevel: 10,
+    discountRate: 0.1
+};
+
+let total2 = product2.price * product2.quantity;
+
+console.log(product2.name);
+console.log(total2);
+
+// compare price
+if (product1.price < product2.price) {
+    console.log(product1.name + " cheaper");
+} else if (product2.price < product1.price) {
+    console.log(product2.name + " cheaper");
+} else {
+    console.log("same price");
+}
+
+
+// combine alerts (que10)
+if (product1.quantity === 0 || product2.quantity === 0) {
+    console.log("Some out of stock");
+}
+
+if (product1.quantity < product1.minStockLevel && product2.quantity < product2.minStockLevel) {
+    console.log("Both low");
+}
+
+if ((product1.price > 1500 && product1.quantity < product1.minStockLevel) ||
+    (product2.price > 1500 && product2.quantity < product2.minStockLevel)) {
+    console.log("Expensive low stock");
+}
+
+
+// inventory report (que11)
+let totalProducts = 2;
+let totalValue = total1 + total2;
+
+let mostExpensive;
+if (product1.price > product2.price) {
+    mostExpensive = product1.name;
+} else {
+    mostExpensive = product2.name;
+}
+
+let low = 0;
+if (product1.quantity < product1.minStockLevel) low++;
+if (product2.quantity < product2.minStockLevel) low++;
+
+console.log("REPORT");
+console.log(totalProducts);
+console.log(totalValue);
+console.log(mostExpensive);
+console.log(low);
+    </script>
+</body>
+</html>
